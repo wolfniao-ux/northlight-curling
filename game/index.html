@@ -12,7 +12,7 @@ h1{margin:0;font-size:28px;letter-spacing:.02em}h1 span{color:#ffd166}
 button{background:#ffd166;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;color:#17212b}
 #msg{font-weight:700}.hint{color:#b9d4e2;font-size:14px}
 </style></head><body>
-<header><h1>Northlight <span>Curling</span></h1><div id="hud">
+<header><h1>Northlight <span>Curling</span></h1><div class="hint">Aim · charge · release — then sweep!</div><div id="hud">
 <div class="pill" id="endPill">End 1 / 4</div><div class="pill" id="hammerPill">Hammer: Blue</div>
 <div class="pill"><span class="red">● Red</span> <span id="redScore">0</span> — <span id="blueScore">0</span> <span class="blue">Blue ●</span></div>
 <div class="pill" id="turnPill">Red to throw</div></div></header>
@@ -90,7 +90,7 @@ function draw(){
  for(const [r,c] of rings){ctx.fillStyle=c;ctx.beginPath();ctx.arc(house.x,house.y,r,0,7);ctx.fill();}
  ctx.strokeStyle='#33566b';ctx.beginPath();ctx.moveTo(house.x,40);ctx.lineTo(house.x,H-40);ctx.stroke();
  // brush trails
- for(const tr of trails){ctx.strokeStyle=tr.team==='red'?'rgba(214,69,69,.35)':'rgba(58,123,213,.35)';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();tr.brush.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+ for(const tr of trails){ctx.strokeStyle=tr.team==='red'?'rgba(214,69,69,.55)':'rgba(58,123,213,.55)';ctx.lineWidth=16;ctx.lineCap='round';ctx.beginPath();tr.brush.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
   ctx.strokeStyle='rgba(90,130,150,.28)';ctx.lineWidth=3;ctx.beginPath();tr.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
  // aim + power
  if(!moving&&!gameOver){ctx.strokeStyle='#f2a900';ctx.lineWidth=3;ctx.setLineDash([8,7]);ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(aim.x,aim.y);ctx.stroke();ctx.setLineDash([]);
