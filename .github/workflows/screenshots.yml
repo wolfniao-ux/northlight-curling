@@ -39,6 +39,25 @@ jobs:
           JS
           node shot.mjs
           ls -l screenshots
+      - name: Resize and compress screenshots
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import os
+          from PIL import Image
+          for name in sorted(os.listdir('screenshots')):
+              if not name.endswith('.png'):
+                  continue
+              path = os.path.join('screenshots', name)
+              img = Image.open(path).convert('RGB')
+              if img.width > 1024:
+                  img = img.resize((1024, round(img.height * 1024 / img.width)), Image.LANCZOS)
+              img.save(path, optimize=True)
+              if os.path.getsize(path) > 250 * 1024:
+                  img.quantize(colors=256).save(path, optimize=True)
+              print(name, img.size, os.path.getsize(path))
+          PY
+          ls -l screenshots
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
